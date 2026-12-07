@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>학생부 기재 길라잡이 · 창원경일고 2026</title>
-<meta name="description" content="창원경일고 교사용 2026학년도 학교생활기록부 기재요령 검색·점검 도구">
+<meta name="description" content="창원경일고 일반고 교원용 2026학년도 학교생활기록부 기재요령 검색·점검 도구">
 <meta name="theme-color" content="#18212F">
 <style>
 :root{
@@ -478,6 +478,7 @@ footer .wrap{display:grid;gap:6px}
     <div>
       <div class="kicker">입력하다 궁금할 때 · 기재 기준 바로 찾기</div>
       <h1>이렇게 적어도<br><span class="circ">될까?<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 18 C 90 -4, 190 8, 192 50 C 194 92, 60 102, 14 72 C -10 52, 18 22, 70 12"/></svg></span></h1>
+      <p class="small muted" style="margin:0 0 8px;font-weight:700">창원경일고등학교 교원 전용 실무 안내 · 일반고 교육과정 중심</p>
       <p class="lead">공식 기재요령과 본교 연수 기준을 <b>질문·판정·근거 쪽수</b>로 정리했습니다. 검색어 하나만 입력하면 <b>쓰면 안 됨 / 반드시 / 조건부 / 써도 됨</b> 등의 기준과 적용 조건을 확인할 수 있습니다.</p>
       <form class="bigsearch" id="heroform" role="search">
         <label class="sr" for="heroq">기재요령 검색</label>
@@ -565,8 +566,8 @@ footer .wrap{display:grid;gap:6px}
     <tbody>
       <tr><td><b>기본 원칙</b></td><td>한글 입력. 부득이한 경우 영문 가능</td><td>영문 외 외국어(한자 문장, 일본어 등)</td></tr>
       <tr><td><b>허용 영문</b></td><td>외국인 성명, 도로명 주소 속 영문, 도서명·저자명 같은 고유명사, 일반화된 명사(CEO, PD, UCC, IT, POP, CF, TV, PAPS, SNS, PPT), AI, DNA, LED, 챗봇, 단위</td><td>단원명·문장을 영어·한자로 적기</td></tr>
-      <tr><td><b>영어 약어</b></td><td>위 허용 목록</td><td>AIDS → <b>후천성면역결핍증</b>처럼 풀어 쓰기</td></tr>
-      <tr><td><b>인공지능 서비스</b></td><td>'인공지능', '생성형 인공지능'</td><td>GPT, Gemini, Claude 등 서비스명 → <b>인공지능</b></td></tr>
+      <tr><td><b>영어 약어</b></td><td>위 허용 예시 및 일반화된 명사 등</td><td>AIDS → <b>후천성면역결핍증</b>처럼 풀어 쓰기</td></tr>
+      <tr><td><b>인공지능 서비스</b></td><td><b>인공지능</b> (본교 표기 기준)</td><td>GPT(지피티·챗GPT), Gemini(제미나이), Claude(클로드), Copilot(코파일럿) 등 생성형·대화형 인공지능 서비스명 → <b>인공지능</b></td></tr>
       <tr><td><b>특수문자</b></td><td>하이픈(-), 작은따옴표(' ')</td><td>지양: 물결표(~), 큰따옴표(" "), 문단 번호·기호</td></tr>
     </tbody>
   </table></div>
@@ -575,7 +576,7 @@ footer .wrap{display:grid;gap:6px}
 
 <!-- AREA -->
 <section class="page" id="p-area" aria-label="영역별 기재요령">
-  <div class="ph"><span class="kicker">By section</span><h1>영역별 기재요령</h1><p>나이스 입력 항목 순서대로 모았습니다. 영역마다 <b>반드시 → 쓰면 안 됨 → 조건부 → 써도 됨</b> 순서로 보여 줍니다.</p></div>
+  <div class="ph"><span class="kicker">By section</span><h1>영역별 기재요령</h1><p>본교 일반고 교육과정에 적용되는 나이스 입력 항목을 중심으로 모았습니다. 특수학교 전용 기재 영역은 제외했습니다. 영역마다 <b>반드시 → 쓰면 안 됨 → 조건부 → 써도 됨</b> 순서로 보여 줍니다.</p></div>
   <div class="areas">
     <div class="alist" id="alist" role="tablist" aria-label="영역 목록"></div>
     <div id="abody"></div>
@@ -706,7 +707,7 @@ const SCHOOL = {
   name: "창원경일고등학교",
   year: 2026,
   updated: "2026.12.07.",
-  version: "v1.1",
+  version: "v1.2",
   days12: 191, days3: 190,
   clubHours: 33,
   clubDeadline: "2026-12-21",
@@ -738,7 +739,6 @@ const AREAS = {
   behavior:{n:"행동특성 및 종합의견", s:"행발·누가기록", role:"담임"},
   cert:{n:"자격증", s:"재학 중·원본 대조", role:"담임"},
   award:{n:"수상경력", s:"교내상 운영", role:"전체"},
-  daily:{n:"일상생활 활동상황",s:"해당 대상 학생·누가기록",role:"전체"},
   record:{n:"학적·누가기록", s:"유급·졸업유예·보관", role:"전체"}
 };
 
@@ -750,7 +750,7 @@ const AREAS = {
    ===================================================================== */
 const QA = [
 {"id": "c06", "a": "course", "v": "must", "g": "12", "n": 1, "q": "과학탐구실험·선택과목·체육 예술 성취도 기준은?", "ans": "과학탐구 실험: A 80% 이상, B 60% 이상 80% 미만, C 40% 이상 60% 미만(40% 미도달 보장지도 이수 시 C). 선택과목 5단계: A 90% 이상, B 80% 이상, C 70% 이상, D 60% 이상, E 60% 미만. 체육·예술 3단계: A 80% 이상, B 60% 이상, C 60% 미만.", "cond": ["상위 등급 기준 미만을 각 구간 상한으로 적용. 특수목적고 체육·예술 선택과목 예외 및 교양 등 별도 산출 유형은 원문 확인.", "성취도 산출 기준과 학점 이수 요건은 별개입니다."], "p": "p.103", "src": "교육부", "kw": "성취도 성취율 과학탐구실험 선택과목 체육 예술 A B C D E"},
-{"id": "x06", "a": "daily", "v": "cond", "g": "all", "n": 1, "q": "일상생활 활동상황 누가기록은 어떻게 하나요?", "ans": "해당 기재 대상 학생의 일상생활 활동상황 누가기록 여부와 방법은 학교장이 정합니다. 누가기록을 하는 경우 나이스 서식 또는 자체 서식을 활용하고 학생의 구체적인 활동 내용이 포함된 자료를 바탕으로 관리할 수 있습니다.", "cond": ["일반 학생 전체의 별도 입력 항목으로 오인하지 않도록 적용 대상과 본교 운영 여부는 담당자에게 확인합니다."], "p": "p.28·91", "src": "교육부", "kw": "일상생활 특수교육 누가기록"},
+{id:"x06",a:"record",v:"review",g:"all",q:"일반고에서 일상생활 활동상황을 기록하나요?",ans:"<strong>일반고 적용 대상이 아닙니다.</strong> 일상생활 활동상황은 특수학교의 특수교육 기본 교육과정에 해당하는 항목으로 일반학교 특수학급에도 적용되지 않습니다. 본교에서는 이 항목을 별도로 입력하지 않습니다.",cond:["일반고 학생의 일상적인 행동 관찰 및 행발 기록과는 별개입니다.","<a href='https://star.moe.go.kr/web/contents/m30103.do?id=73366&amp;schM=view' target='_blank' rel='noopener'>학교생활기록부 종합지원센터 공식 답변(2025.03.16., 고등학교)</a>"],p:"p.91·공식 Q&A",src:"교육부·종합지원센터",kw:"일상생활 일상생활활동상황 특수교육 기본교육과정 기본 교육과정 특수학교 특수학급 일반고 미적용"},
 {"id": "x07", "a": "record", "v": "cond", "g": "all", "n": 1, "q": "학업성적관리위원회에서 출결 특기사항 기준도 심의하나요?", "ans": "2026 개정자료는 학생부 기재방법·내용에 관한 심의사항의 예로 출결 특기사항 기재 관련 사항을 제시합니다. 학교장이 정한 기준을 동일하게 적용합니다.", "p": "p.108", "src": "교육부", "kw": "위원회 심의 출결"},
 {"id": "x08", "a": "record", "v": "review", "g": "all", "q": "이전 학년도 학생부를 수정하거나 정정하려면?", "ans": "당해 학년도 입력 수정과 이전 학년도 정정은 구분해야 합니다. 정정 근거와 절차는 해당 학년도 공식 기재요령 및 담당자에게 확인한 뒤 처리하세요. 이 사이트에서는 정정 승인 여부를 판정하지 않습니다.", "p": "공식 원문 정정 항목 확인", "src": "추가 확인 필요", "kw": "정정 수정 이전 학년도 전출 전입"},
 {"id": "x09", "a": "record", "v": "review", "g": "all", "q": "학생부에 기록되는 내용은 모두 대학에 제공되나요?", "ans": "학생부 기재 여부와 대입전형 자료 제공 여부는 별개입니다. 독서·수상·자율동아리 등은 해당 대입 학년도 공식 제공 기준을 별도로 확인해야 합니다.", "p": "공식 원문 및 대입 제공 기준 확인", "src": "추가 확인 필요", "kw": "대입 대학 제공 미반영 수상 독서 자율동아리"},
@@ -812,9 +812,9 @@ const QA = [
 
 /* ---- 표기·외국어 ---- */
 {id:"l01",a:"lang",v:"cond",g:"all",s:1,q:"학생부에 영어를 써도 되나요?",
- ans:"원칙은 <strong>한글</strong>입니다. 부득이한 경우만 영문을 쓸 수 있고, <strong>영문 외 외국어는 금지</strong>입니다.",
- cond:["허용: 외국인 성명, 도로명 주소 속 영문, 도서명·저자명 같은 고유명사","일반화된 명사: CEO, PD, UCC, IT, POP, CF, TV, PAPS, SNS, PPT","AI, DNA, LED, 챗봇, 단위"],p:"본교 연수",src:"본교",kw:"영어 영문 외국어 한자 약어"},
-{id:"l02",a:"lang",v:"cond",g:"all",s:1,q:"GPT, Gemini, Claude 같은 서비스 이름을 써도 되나요?",ans:"서비스명 대신 <strong>'인공지능'</strong>으로 적습니다. 생성형·대화형 인공지능 서비스 모두 같습니다.",ok:"인공지능을 활용해 자료의 출처를 비교하고~",ng:"ChatGPT를 활용해 자료의 출처를 비교하고~",p:"본교 연수",src:"본교",kw:"gpt 챗gpt gemini 제미나이 claude 클로드 인공지능 서비스명"},
+ ans:"원칙은 <strong>한글</strong>입니다. 부득이한 경우만 영문을 쓸 수 있고, <strong>영문 외 외국어는 금지</strong>입니다. <br><strong>본교: GPT(지피티·챗GPT), Gemini(제미나이), Claude(클로드) 등 생성형·대화형 인공지능 서비스명은 모두 ‘인공지능’으로 기재합니다.</strong>",
+ cond:["허용: 외국인 성명, 도로명 주소 속 영문, 도서명·저자명 같은 고유명사","일반화된 명사: CEO, PD, UCC, IT, POP, CF, TV, PAPS, SNS, PPT","AI, DNA, LED, 챗봇, 단위는 허용 예시입니다.","본교: 동아리명·행사명·프로그램명과 영어 약어에 주의합니다. Copilot(코파일럿) 등도 같은 서비스명 표기 원칙을 적용합니다.","학생의 실제 활동에서 인공지능을 사용한 사실을 기록하는 것과 교사가 AI 생성 문장을 그대로 입력하는 것은 별개입니다. 후자는 금지됩니다."],ok:"인공지능을 활용하여 자료의 출처를 비교하고 검토함.",ng:"ChatGPT(지피티), Gemini(제미나이), Claude(클로드)를 활용하여 자료를 검토함.",p:"본교 연수 – 전체교사용 주의사항",src:"본교",kw:"영어 영문 외국어 한자 약어 ai 인공지능 GPT 지피티 챗지피티 챗GPT ChatGPT Gemini 제미나이 Claude 클로드 Copilot 코파일럿 생성형 대화형 서비스명"},
+{id:"l02",a:"lang",v:"cond",g:"all",s:1,q:"GPT, Gemini, Claude 같은 서비스 이름을 써도 되나요?",ans:"<strong>본교 기준: GPT(지피티·챗GPT), Gemini(제미나이), Claude(클로드) 등 생성형·대화형 인공지능 서비스명은 ‘인공지능’으로 적습니다.</strong> 코파일럿 등 다른 서비스명도 같은 원칙을 적용합니다.",cond:["AI, DNA, LED 등 일반화된 약어의 허용 여부와 특정 서비스명 표기는 구분합니다.","실제로 관찰·평가한 교육활동에 한해 기록하며, AI 생성 문장 그대로 입력하는 행위는 금지입니다(p.19)."],ok:"인공지능을 활용해 자료의 출처를 비교하고~",ng:"ChatGPT를 활용해 자료의 출처를 비교하고~",p:"본교 연수",src:"본교",kw:"영어 영문 외국어 약어 gpt 챗gpt 지피티 챗지피티 gemini 제미나이 claude 클로드 copilot 코파일럿 인공지능 생성형 대화형 서비스명"},
 {id:"l03",a:"lang",v:"warn",g:"all",s:1,q:"영어 약어(AIDS, ESG 등)를 써도 되나요?",ans:"한글 입력이 원칙이며 부득이한 경우 영문을 사용할 수 있습니다. 일반화된 명사 등은 예외입니다. 본교는 AIDS를 후천성면역결핍증으로 풀어 쓰도록 안내합니다. 허용 예시는 완전한 목록이 아닙니다.",ok:"후천성면역결핍증",ng:"AIDS",p:"본교 연수",src:"본교",kw:"약어 영어약어 aids 한자 단원명"},
 {id:"l04",a:"lang",v:"warn",g:"all",s:1,q:"물결표(~)나 큰따옴표를 써도 되나요?",ans:"서술형 항목에서는 특수문자와 문단 구분 번호를 <strong>지양</strong>합니다. 물결표 대신 하이픈(-), 큰따옴표 대신 작은따옴표(' ')를 씁니다. 따옴표가 필요하면 나이스의 따옴표를 사용합니다.",ok:"'공정'의 의미를 3-4쪽 분량으로 정리함",ng:"\"공정\"의 의미를 3~4쪽 분량으로 정리함",p:"본교 연수·현장점검",src:"본교",kw:"특수문자 물결 따옴표 큰따옴표 번호 기호"},
 {id:"l05",a:"lang",v:"ban",g:"all",s:1,q:"외국 학교 이름을 써도 되나요?",ans:"<strong>안 됩니다.</strong> 외국 학교명은 기재할 수 없습니다.",p:"본교 연수",src:"본교",kw:"외국학교 해외학교"},
@@ -832,7 +832,7 @@ const QA = [
 {id:"s05",a:"seteuk",v:"must",g:"all",q:"순회교육·장기결석·위탁 학생의 세특은?",ans:"교과수업에 참여하지 못한 사유를 세특에 입력합니다.",ok:"순회교육으로 특이사항 없음. / 장기결석으로 특이사항 없음. / 위탁학생으로 특이사항 없음.",cond:["순회교육·위탁교육기관·병원학교·원격수업 기관의 활동 내용이 있으면 유의사항을 지켜 그 기관의 자료를 입력"],p:"p.117",src:"교육부",kw:"순회 장기결석 위탁 병원학교"},
 {id:"s06",a:"seteuk",v:"must",g:"12",n:1,q:"통합과학1·2처럼 공통과목은 글자 수가 어떻게 되나요?",
  ans:"2022 개정 교육과정을 적용받는 1·2학년 공통과목은 <strong>1과 2를 합산하여 500자</strong> 이내입니다. 1학기와 2학기 내용이 겹치지 않는지 꼭 확인하세요.",
- cond:["대상: 공통국어, 공통수학, 공통영어, 통합사회, 통합과학, 한국사, 과학탐구실험","전공실무과목은 학기별 500자"],p:"p.208",src:"교육부",kw:"공통과목 합산 500자 통합과학 통합사회 공통국어 공통수학 공통영어 한국사 과학탐구실험 글자수 중복"},
+ cond:["대상: 공통국어, 공통수학, 공통영어, 통합사회, 통합과학, 한국사, 과학탐구실험","전공실무과목 관련 기준은 본교 일반고 실무 안내 범위에서 제외"],p:"p.208",src:"교육부",kw:"공통과목 합산 500자 통합과학 통합사회 공통국어 공통수학 공통영어 한국사 과학탐구실험 글자수 중복"},
 {id:"s07",a:"seteuk",v:"ban",g:"12",n:1,q:"온라인 콘텐츠로 이수한 과목도 세특을 쓰나요?",ans:"<strong>쓰지 않습니다.</strong> 과목을 입력하고 비고란에 '온라인 콘텐츠'가 표시되며, 세특은 미기재합니다.",p:"p.94·117",src:"교육부",kw:"온라인콘텐츠 온라인 콘텐츠 비고"},
 {id:"s08",a:"seteuk",v:"ban",g:"12",q:"미이수 처리된 과목의 세특은?",ans:"<strong>쓰지 않습니다.</strong> 이수기준 미도달 학생이 최소 성취수준 보장지도나 추가학습을 이수하지 않으면 미이수 처리하고 비고 '미이수', 세특은 미기재합니다.",p:"p.116–117",src:"교육부",kw:"미이수 세특"},
 {id:"s09",a:"seteuk",v:"ok",g:"all",q:"영재교육원·영재학급 수료 내용은 어디에 쓰나요?",ans:"「영재교육진흥법」에 따른 영재교육기관 수료 내용은 <strong>행발이 아니라 관련 교과 세특</strong>에 입력합니다.",p:"p.159",src:"교육부",kw:"영재 영재교육 영재학급 영재원"},
@@ -951,17 +951,17 @@ const QA = [
  cond:["불가피하면 2학기 시작 후 30일 이내 2학기 시상계획을 변경해 학교장 결재·공개한 경우 입력 가능","학생이 배운 교육과정 범위·수준을 벗어난 문제를 내는 교내대회는 실시 불가"],p:"p.65",src:"교육부",kw:"수상경력 교내상 시상계획"},
 
 /* ---- 학적·누가기록 ---- */
-{id:"x01",a:"record",v:"ok",g:"all",n:1,q:"누가기록을 할지 말지는 누가 정하나요?",ans:"2026년부터 창의적 체험활동, 일상생활 활동상황, 행동특성 및 종합의견의 누가기록 <strong>여부와 방법은 학교장</strong>이 정합니다(이전: 시도교육감).",p:"p.28",src:"교육부",kw:"누가기록 학교장 교육감 결정"},
+{id:"x01",a:"record",v:"ok",g:"all",n:1,q:"누가기록을 할지 말지는 누가 정하나요?",ans:"2026년부터 창의적 체험활동 및 행동특성 및 종합의견의 누가기록 <strong>여부와 방법은 학교장</strong>이 정합니다(이전: 시도교육감). 훈령에는 특수교육 기본 교육과정의 일상생활 활동상황도 포함되지만 본교 일반고에는 적용되지 않습니다.",p:"p.28",src:"교육부",kw:"누가기록 학교장 교육감 결정"},
 {id:"x02",a:"record",v:"must",g:"12",n:1,q:"졸업유예는 무엇인가요?",ans:"출석일수(수업일수의 3분의 2 이상)는 채웠지만 졸업에 필요한 학점(<strong>192학점 이상</strong>)을 모두 취득하지 못해 졸업 자격을 얻지 못한 경우입니다. 고교학점제 적용(2025학년도 입학생부터)에 따라 신설되었습니다.",p:"p.35",src:"교육부",kw:"졸업유예 192학점 고교학점제"},
 {id:"x03",a:"record",v:"ok",g:"all",n:1,q:"'유급'의 뜻이 바뀌었나요?",ans:"2026학년도 유급은 해당 학년 교육과정 미수료에 따라 상급 학년으로 진급하지 못하는 것을 말합니다. 2025년 정의에 있던 졸업 요건 미충족 문구는 삭제되었습니다. 졸업유예는 별도 요건(p.35)을 확인합니다.",p:"p.34",src:"교육부",kw:"유급 정의"},
 {id:"x04",a:"record",v:"must",g:"all",q:"전출·자퇴한 학생의 기록은 어떻게 하나요?",ans:"원적교는 그 학생이 재학한 기간까지의 각종 자료(학적·출결·창체·세특·행발 등)를 교육정보시스템에 입력해 보관해야 합니다. 누가기록 관련 사항은 학교장이 정한 지침에 따릅니다.",p:"p.28",src:"교육부",kw:"전출 자퇴 휴학 원적교 보관"},
 {id:"x05",a:"record",v:"must",g:"all",q:"영역별 최대 글자 수를 한 번에 알려 주세요.",
  ans:"2026학년도 기준(한글, 학년 단위)입니다.",
- cond:["진로활동 특기사항 500자 (2025: 700자)","봉사활동 실적 활동내용 50자 (2025: 250자)","행동특성 및 종합의견 300자 (2025: 500자)","과목별 세특 500자 — 1·2학년 공통과목은 1·2 합산 500자, 전공실무과목은 학기별 500자","개인별 세특 500자","본교 자율동아리 소개 30자(동아리명·공백 포함)"],p:"p.208",src:"교육부·본교",n:1,kw:"글자수 바이트 분량 한도 최대"}
+ cond:["진로활동 특기사항 500자 (2025: 700자)","봉사활동 실적 활동내용 50자 (2025: 250자)","행동특성 및 종합의견 300자 (2025: 500자)","과목별 세특 500자 — 1·2학년 공통과목은 1·2 합산 500자","개인별 세특 500자","본교 자율동아리 소개 30자(동아리명·공백 포함)"],p:"p.208",src:"교육부·본교",n:1,kw:"글자수 바이트 분량 한도 최대"}
 ];
 
 /* 홈 '자주 찾는 질문' */
-const FAQ_IDS = ["p03","b12","a01","s03","d02","r04","u05","h03"];
+const FAQ_IDS = ["l01","p03","b12","a01","s03","d02","r04","u05","h03"];
 
 /* ③ 기재 금지 사전 */
 const BANS = [
@@ -986,10 +986,9 @@ const BANS = [
 /* ④ 개정사항 */
 const CHANGES = [
  {c:"more",t:"성취도별 성취율",p:"p.103",b:"종전 산출 기준",a:"과학탐구 실험 A/B/C 80/60/40 기준, 선택과목 A/B/C/D/E 90/80/70/60 기준, 체육·예술 A/B/C 80/60 기준",todo:"과목별 산출 유형 및 이수 요건 구분"},
- {c:"more",t:"일상생활 활동상황 누가기록",p:"p.91",b:"영역별 누가기록 서식 개발·관리",a:"학교장이 결정한 경우 나이스 또는 자체 서식 활용 가능",todo:"대상 학생과 학교 기준 확인"},
  {c:"more",t:"학업성적관리위원회 심의",p:"p.108",b:"장기결석일수 등",a:"출결 특기사항 기재 관련 사항",todo:"본교 결정 기준 확인"},
  {c:"new",t:"생성형 AI 유의사항",p:"p.19",b:"별도 명시 없음",a:"AI로 생성한 자료를 서술형 항목에 그대로 입력하는 행위 금지. 윤문 보조 시 허위·과장 및 유의사항 준수 여부 확인",todo:"AI 도움을 받았다면 입력 전 학생의 실제 수행과 대조"},
- {c:"new",t:"누가기록 결정 주체",p:"p.28",b:"누가기록 방법은 시도교육감이 정함",a:"누가기록 '여부와 방법'을 학교장이 정함",todo:"본교: 창체 누가기록 없음, 행발은 학기당 2회 이상"},
+ {c:"new",t:"누가기록 결정 주체",p:"p.28",b:"누가기록 방법은 시도교육감이 정함",a:"누가기록 '여부와 방법'을 학교장이 정함",todo:"본교: 창체 누가기록 없음, 행발은 학기당 2회 이상. 일상생활 활동상황은 특수학교 기본 교육과정 항목으로 일반고 미적용"},
  {c:"new",t:"졸업유예",p:"p.35",b:"용어 없음",a:"출석일수는 충족했으나 졸업 필요 학점(192학점) 미취득 시 졸업 자격 불인정",todo:"학점 미취득 위험 학생 조기 확인"},
  {c:"new",t:"교육활동 침해 출석정지 출결",p:"p.58",b:"명시 없음",a:"교원지위법 등에 따른 출석정지는 미인정 결석이지만 출결 특기사항에 사유 미입력",todo:"출석정지 사유를 특기사항에 쓰지 않기"},
  {c:"new",t:"창체 학점 이수 기준",p:"p.82",b:"2025학년도 1학년 산식 적용",a:"수업일수 3분의 2 이상 출석 시 편성된 창체 학점 모두 취득 인정",todo:"출석일수 기준만 확인"},
@@ -1087,7 +1086,7 @@ const RULES = [
  {re:/(교수|박사|작가|강사|변호사|의사|기자)님?\s?(의|초청|특강|강연)/g,lv:"warn",m:"강사·인물 특정 여부 확인 — 강사명 기재 불가",p:"p.18"},
  {re:/창원경일|경일고|경일/g,lv:"ban",m:"학교 식별 정보 — 학적·수상·봉사 장소 외 불가",p:"p.18"},
  {re:/학예제|[가-힣]+제\s?축제|축제명/g,lv:"warn",m:"학교 축제·행사 고유명칭 — 쓰지 않음",p:"본교"},
- {re:/ChatGPT|챗\s?GPT|챗지피티|GPT|Gemini|제미나이|Claude|클로드|뤼튼|Copilot|코파일럿|Perplexity|퍼플렉시티/gi,lv:"fmt",m:"인공지능 서비스명 — '인공지능'으로",p:"본교"},
+ {re:/ChatGPT|챗\s?GPT|챗\s?지피티|지피티|GPT|Gemini|제미나이|Claude|클로드|뤼튼|Copilot|코파일럿|Perplexity|퍼플렉시티/gi,lv:"fmt",m:"본교 표기 기준: GPT·지피티·제미나이·클로드 등 서비스명은 ‘인공지능’으로 기재",p:"본교 연수 – 전체교사용 주의사항"},
  {re:/방과후/g,lv:"ban",m:"방과후학교 활동 — 세특·행발 모두 불가",p:"p.118·159"},
  {re:/K-?MOOC|MOOC|KOCW/gi,lv:"ban",m:"MOOC·KOCW — 기재 불가",p:"p.118"},
  {re:/자격증|기능사|[가-힣]+기사\s?자격/g,lv:"warn",m:"자격증 명칭·취득 — 자격증란 외 불가",p:"p.18"},
@@ -1118,7 +1117,7 @@ const SAMPLE = "본 학생은 ○○대학교 주최 과학경시대회에서 �
 
 /* 동의어 사전 — 한 줄이 한 묶음 */
 const SYN = [
- "ai 인공지능 생성형 챗gpt gpt 지피티 챗지피티 제미나이 gemini 클로드 claude 챗봇 뤼튼 윤문",
+ "ai 인공지능 생성형 챗gpt gpt 지피티 챗지피티 제미나이 gemini 클로드 claude 코파일럿 copilot 챗봇 뤼튼 윤문",
  "대회 경시 경진 올림피아드 경연",
  "수상 상장 시상 입상 교내상 수상경력",
  "대학 대학교 서울대 카이스트 kaist", "기관 기관명 단체", "상호 상호명 회사 기업 브랜드", "강사 강사명",
@@ -1146,7 +1145,8 @@ const SYN = [
  "진로 희망분야 진로희망",
  "방과후 방과후학교",
  "mooc kmooc k-mooc kocw 온라인강좌",
- "영어 약어 영문 한자 외국어",
+ "영어 약어 영문 한자 외국어 표기",
+ "일상생활 일상생활활동상황 특수학교 특수교육 특수학급 기본교육과정",
  "특수문자 따옴표 물결 큰따옴표 기호",
  "수학여행 서울문화체험 잔류 체험학습",
  "누가기록 누가",
@@ -1162,6 +1162,7 @@ const STOP = ["되나요","돼요","돼","되요","되는지","써도","적어�
 
 /* 자료실 */
 const LIBRARY = [
+ {t:"일상생활 활동상황 적용 대상 공식 Q&A",d:"종합지원센터 고등학교 답변(2025.03.16.) — 일반학교 특수학급 미적용",u:"https://star.moe.go.kr/web/contents/m30103.do?id=73366&schM=view"},
  {t:"2026 공식 기재 길라잡이·현장점검 도움자료·기재 문의",d:"공식 포털 추천 자료실 및 상담 메뉴에서 확인(2026.5.12., 5.21. 게시)",u:"https://star.moe.go.kr/web/main/index.do"},
  {t:"학교생활기록부 종합지원포털",d:"교육부 공식 기재요령·질의응답",u:"https://star.moe.go.kr/"},
  {t:"국립중앙도서관 ISBN·ISSN 서지정보",d:"독서활동 도서명·저자 확인",u:"https://www.nl.go.kr/seoji/"},
@@ -1190,6 +1191,7 @@ const GLOSSARY = [
  ["학업성적관리위원회","출결 특기 기재 기준, '특이사항 없음.' 등 학교 기준을 심의하는 기구"]
 ];
 const UPDATES = [
+ ["2026.12.07.","v1.2 — 일반고 적용 범위 명확화, 일상생활 전용 영역 제외(미적용 안내만 유지), 영어·AI 서비스명 본교 기준 및 검색·탐지 강화"],
  ["2026.12.07.","v1.1 — 규정 오류 수정, 학년·예외 구분, 통합검색 및 점검 도구 개선. 첨부 연수자료·개정자료 대조; 전체 원문 추가 검증 필요"],
  ["2026.12.07.","v1.0 초기 구성 — 제2차 연수자료·교육청 개정사항 안내 반영, Q&A "+QA.length+"개"]
 ];
@@ -1225,7 +1227,7 @@ function applyFs(){document.documentElement.style.setProperty("--fs",fs+"px")}ap
 $$("[data-fs]").forEach(b=>b.addEventListener("click",()=>{const i=FS.indexOf(fs)+Number(b.dataset.fs);if(i>=0&&i<FS.length){fs=FS[i];store.set("gkg_fs",fs);applyFs();toast("글자 크기 "+fs+"px")}}));
 
 /* ---------- 검색 엔진 ---------- */
-CHANGES.forEach((c,i)=>QA.push({id:"chg"+i,a:"record",v:"review",g:/과목출석률|성취도별|재이수|졸업유예|창체 학점|추가학습|온라인 콘텐츠/.test(c.t)?"12":"all",n:1,q:"개정사항: "+c.t,ans:"2025: "+esc(c.b)+"<br>2026: "+esc(c.a),cond:[c.todo||"원문 확인"],p:c.p,src:"교육부·KERIS 개정 안내",kw:c.t}));
+CHANGES.forEach((c,i)=>QA.push({id:"chg"+(i===0?0:i+1),a:"record",v:"review",g:/과목출석률|성취도별|재이수|졸업유예|창체 학점|추가학습|온라인 콘텐츠/.test(c.t)?"12":"all",n:1,q:"개정사항: "+c.t,ans:"2025: "+esc(c.b)+"<br>2026: "+esc(c.a),cond:[c.todo||"원문 확인"],p:c.p,src:"교육부·KERIS 개정 안내",kw:c.t}));
 GLOSSARY.forEach((g,i)=>QA.push({id:"gl"+i,a:"record",v:"review",g:"all",q:"용어: "+g[0],ans:esc(g[1]),p:"자료실 용어 풀이",src:"요약·원문 확인",kw:g[0]}));
 PATHS.forEach((p,i)=>QA.push({id:"path"+i,a:"record",v:"review",g:"all",q:"나이스 경로: "+p[0],ans:esc(p[1]),p:"자료실 경로",src:"연수·개정자료",kw:p[0]}));
 QA.forEach(q=>byId[q.id]=q);
@@ -1314,7 +1316,7 @@ function bindCards(root){
 }
 
 /* ---------- 홈 ---------- */
-$("#herochips").innerHTML=["챗GPT","대회","반장 재임기간","질병결석","헌혈","자율동아리","도서명 기관명","행발 글자수"].map(c=>'<button class="chip" type="button" data-q="'+esc(c)+'">'+esc(c)+"</button>").join("")+'<button class="chip red" type="button" data-go="#/tools">기재 유의 표현 탐지기 →</button>';
+$("#herochips").innerHTML=["영어 표기","챗GPT","제미나이","대회","반장 재임기간","질병결석","헌혈","자율동아리","도서명 기관명","행발 글자수"].map(c=>'<button class="chip" type="button" data-q="'+esc(c)+'">'+esc(c)+"</button>").join("")+'<button class="chip red" type="button" data-go="#/tools">기재 유의 표현 탐지기 →</button>';
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-q]");if(c){location.hash="#/search?q="+encodeURIComponent(c.dataset.q);return}
   const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go}
@@ -1533,7 +1535,7 @@ function route(){
   const h=location.hash.replace(/^#\/?/,"");
   let [path,qs]=h.split(/\?(.*)/s);const parts=(path||"home").split("/");let page=parts[0]||"home";
   let openId=null;
-  if(page==="q"){openId=parts[1];page="search";st.q="";st.v="all";st.g="all";st.a="all";st.x="";$("#sq").value=""}
+  if(page==="q"){openId=parts[1]==="chg1"?"x06":parts[1];page="search";st.q="";st.v="all";st.g="all";st.a="all";st.x="";$("#sq").value=""}
   if(!PAGES.includes(page))page="home";
   $$(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+page));
   $$("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===page));
@@ -1544,7 +1546,7 @@ function route(){
     if(openId){const el=document.getElementById("qa-"+openId);if(el){el.classList.add("open");setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),60);recent=[openId].concat(recent.filter(x=>x!==openId)).slice(0,10);store.set("gkg_recent",recent)}}
     else window.scrollTo(0,0);
   } else window.scrollTo(0,0);
-  if(page==="area")renderArea(parts[1]);
+  if(page==="area")renderArea(parts[1]==="daily"?"record":parts[1]);
   if(page==="changes")animateBars();
   if(page==="tools")showTool(parts[1]==="check"?"check":"proof");
   if(page==="home")renderBento();
@@ -1562,7 +1564,7 @@ document.addEventListener("keydown",e=>{
 });
 function setMenu(open){$("#sheetmenu").classList.toggle("open",open);$("#sheetmenu").setAttribute("aria-hidden",String(!open));$("#morebtn").setAttribute("aria-expanded",String(open));if(open)$("#sheetmenu a").focus()}
 $("#morebtn").addEventListener("click",()=>setMenu(true));
-$("#sheetmenu").addEventListener("click",e=>{if(e.target.id==="sheetmenu"||e.target.closest("a"))$("#sheetmenu").classList.remove("open")});
+$("#sheetmenu").addEventListener("click",e=>{if(e.target.id==="sheetmenu"||e.target.closest("a"))setMenu(false)});
 })();
 </script>
 </body>
